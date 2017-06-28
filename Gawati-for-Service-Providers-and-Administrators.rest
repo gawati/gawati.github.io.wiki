@@ -1,0 +1,9 @@
+
+
+
+Metadata Format
+---------------
+
+Our metadata structure is based on FRBR. As we concentrate on legal documents, we use the Akoma Ntoso extension.
+
+
