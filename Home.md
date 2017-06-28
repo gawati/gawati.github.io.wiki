@@ -1,1 +1,1 @@
-Welcome to the gawati.github.io wiki!
+`About Gawati <Gawati-Open-Source-Library>`_
