@@ -28,6 +28,6 @@ The metadata is extended with full |Akoma Ntoso| support for legal document mana
 
 
 
-.. |African Law Library| replace:: `African Law Library<http://www.africanlawlibrary.net/>`_
-.. |Akoma Ntoso| replace:: `Akoma Ntoso<https://en.wikipedia.org/wiki/Akoma_Ntoso>`_
-.. |FRBR| replace:: `FRBR<https://en.wikipedia.org/wiki/Functional_Requirements_for_Bibliographic_Records>`_
+.. |African Law Library| replace:: `African Law Library <http://www.africanlawlibrary.net/>`_
+.. |Akoma Ntoso| replace:: `Akoma Ntoso <https://en.wikipedia.org/wiki/Akoma_Ntoso/>`_
+.. |FRBR| replace:: `FRBR <https://en.wikipedia.org/wiki/Functional_Requirements_for_Bibliographic_Records/>`_
