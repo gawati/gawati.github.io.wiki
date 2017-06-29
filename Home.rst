@@ -9,5 +9,5 @@
    
 
 
-.. |Gawati| replace:: `Gawati<https://github.com/gawati/gawati.github.io/wiki/>`_
+.. |Gawati| replace:: `Gawati <https://github.com/gawati/gawati.github.io/wiki/>`_
  
