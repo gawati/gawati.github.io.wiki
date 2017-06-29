@@ -1,9 +1,9 @@
-|Gawati|
-########
+`Gawati`_
+#########
 
 `About <Gawati-Open-Source-Library>`_
 
 
 
-.. |Gawati| replace:: `Gawati <https://github.com/gawati/gawati.github.io/wiki/>`_
+.. _Gawati: https://github.com/gawati/gawati.github.io/wiki
  
