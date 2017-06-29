@@ -1,7 +1,7 @@
 |Gawati|
 ########
 
-About <Gawati-Open-Source-Library>`_
+`About <Gawati-Open-Source-Library>`_
 
 
 
