@@ -1,4 +1,4 @@
-.. include:: IncludeLinks.rst
+.. include:: <IncludeLinks>
 
 About Gawati
 ############
@@ -7,7 +7,7 @@ What is Gawati
 **************
 
 Gawati is an open source document library in the sense of a document and metadata repository with web based access.
-In its initial version 1.0 its interfaces will concentrate on legal documentation as it is implemented as an open source project for the `African Law Library`_. 
+In its initial version 1.0 its interfaces will concentrate on legal documentation as it is implemented as an open source project for the `African Law Library`_.
 
 
 What Gawati is not
