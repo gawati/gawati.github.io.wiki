@@ -27,7 +27,5 @@ For the librarian Gawati is an entity-relationship based `FRBR`_ metadata and do
 The metadata is extended with full `Akoma Ntoso`_ support for legal document management. 
 
 
-
-.. _African Law Library: http://www.africanlawlibrary.net
-.. _Akoma Ntoso: https://en.wikipedia.org/wiki/Akoma_Ntoso
-.. _FRBR: https://en.wikipedia.org/wiki/Functional_Requirements_for_Bibliographic_Records
+ .. include:: IncludeLinks.rst
+ 
