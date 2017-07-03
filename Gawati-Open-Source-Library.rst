@@ -1,3 +1,5 @@
+.. include:: IncludeLinks.rst
+
 About Gawati
 ############
 
@@ -25,6 +27,3 @@ Using synchronisation capabilities, different parties can join their efforts and
 
 For the librarian Gawati is an entity-relationship based `FRBR`_ metadata and document storage, search engine and browser.
 The metadata is extended with full `Akoma Ntoso`_ support for legal document management. 
-
-
-.. include:: IncludeLinks.rst
