@@ -20,7 +20,7 @@ This contributor agreement is very light, and shall simply ensure that the proje
 Like our source code license (`AGPLv3`_), we use existing community standards (`Harmony Agreements`_).
 As we want to retain the wording 1:1, we chose to not remove what becomes a duplicate reference to this page in the document in our case, our apologies for the confusion this may cause.
 
-As per Harmony Agreements we provide a `Contributor Agreement download for individual contributors`_ and a separate `Contributor Agreement download for entities`_.
+As per Harmony Agreements we provide a `Contributor Agreement download for individual contributors`_ and a separate `Contributor Agreement download for entities`_ .
 
 
 
