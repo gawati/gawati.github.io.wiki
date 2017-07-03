@@ -4,10 +4,10 @@ Introduction for Developers
 Resources
 *********
 
-`Gawati on Github`_
+- `Gawati on Github`_
 
-`Google Group - General`_
-`Google Group - Development`_
+- `Google Group - General`_
+- `Google Group - Development`_
 
 
 Contributor Agreement
