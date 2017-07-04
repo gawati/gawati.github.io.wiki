@@ -31,4 +31,4 @@ As per Harmony Agreements we provide a `Contributor Agreement download for indiv
 .. _AGPLv3: https://tldrlegal.com/license/gnu-affero-general-public-license-v3-(agpl-3.0)
 .. _Harmony Agreements: http://harmonyagreements.org/
 .. _Contributor Agreement download for individual contributors: https://github.com/gawati/gawati.github.io/wiki/GawatiDeveloperAgreementForIndividual.pdf
-.. _Contributor Agreement download for entities:https://github.com/gawati/gawati.github.io/wiki/GawatiDeveloperAgreementForEntity.pdf
+.. _Contributor Agreement download for entities: https://github.com/gawati/gawati.github.io/wiki/GawatiDeveloperAgreementForEntity.pdf
