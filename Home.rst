@@ -1,12 +1,9 @@
 `Gawati`_
 #########
 
-`About <GawatiOpenSourceLibrary>`_
-
-`Introduction for Developers <DeveloperIntro>`_
-
-
-`Blog`_
+* - `About <GawatiOpenSourceLibrary>`_
+  - `Introduction for Developers <DeveloperIntro>`_
+* - `Blog`_
 
 
 
