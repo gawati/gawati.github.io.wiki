@@ -27,8 +27,17 @@ For the librarian Gawati is an entity-relationship based `FRBR`_ metadata and do
 The metadata is extended with full `Akoma Ntoso`_ support for legal document management. 
 
 
+Licensing and Contribution
+**************************
+
+Gawati source code is licensed under `AGPLv3`_.
+For including your source code contribution we will have to ask you to for a contribution agreement which you can find in the `Introduction for Developers <DeveloperIntro>`_.
+
+
+
 .. _African Law Library: http://www.africanlawlibrary.net
+.. _AGPLv3: https://tldrlegal.com/license/gnu-affero-general-public-license-v3-(agpl-3.0)
 .. _Akoma Ntoso: https://en.wikipedia.org/wiki/Akoma_Ntoso
 .. _FRBR: https://en.wikipedia.org/wiki/Functional_Requirements_for_Bibliographic_Records
-
+ 
 .. include:: <IncludeLinks>

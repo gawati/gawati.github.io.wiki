@@ -17,10 +17,11 @@ We appreciate your consideration to contribute to our project.
 
 To avoid potential legal problems over the course of time, we want to prepare to avoid problems that some open source projects have faced in the past when the need arises to `change the license`_ of the project.
 This contributor agreement is very light, and shall simply ensure that the project can continue using all of its code base, should there be a need to relicense.
+
 Like our source code license (`AGPLv3`_), we use existing community standards (`Harmony Agreements`_).
 As we want to retain the wording 1:1, we chose to not remove what becomes a duplicate reference to this page in the document in our case, our apologies for the confusion this may cause.
 
-As per Harmony Agreements we provide a `Contributor Agreement download for individual contributors`_ and a separate `Contributor Agreement download for entities`_ .
+As per Harmony Agreements we provide a `Contributor Agreement download for individual contributors`_ and a separate `Contributor Agreement download for entities`_.
 
 
 
