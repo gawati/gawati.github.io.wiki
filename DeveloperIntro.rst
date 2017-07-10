@@ -13,7 +13,7 @@ Resources
 Contributor Agreement
 *********************
 
-We appreciate your consideration to contribute to our project.
+We appreciate your consideration to contribute to our project. Please contact us via our `Google Group - Development`_.
 
 To avoid potential legal problems over the course of time, we want to prepare to avoid problems that some open source projects have faced in the past when the need arises to `change the license`_ of the project.
 This contributor agreement is very light, and shall simply ensure that the project can continue using all of its code base, should there be a need to relicense.
