@@ -2,8 +2,10 @@
 #########
 
 * - `About <GawatiOpenSourceLibrary>`_
+  - `Blog`_
+
+* - `Server Setup <InstallServer>`_
   - `Introduction for Developers <DeveloperIntro>`_
-* - `Blog`_
 
 
 
