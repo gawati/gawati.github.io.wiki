@@ -4,7 +4,7 @@ Gawati Server Setup
 Intro
 *****
 
-The Gawati reference server is based on CentOS 7, Minimal Install.
+The Gawati reference server is based on `CentOS`_ 7, Minimal Install.
 For hosting the application, we use `eXistdb`_ as XML/document database and `jetty`_ as Java web application server.
 
 These installation instructions will be converged into an installer tool at a later stage.
@@ -162,5 +162,6 @@ References
 - http://exist-db.org/exist/apps/doc/troubleshooting.xml
 
 
+.. _CentOS: https://www.centos.org
 .. _eXistdb: http://www.exist-db.org
 .. _jetty: http://www.eclipse.org/jetty/
