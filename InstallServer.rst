@@ -9,6 +9,11 @@ For hosting the application, we use `eXistdb`_ as XML/document database and `jet
 
 These installation instructions will be converged into an installer tool at a later stage.
 
+All commands are to be run from root account.
+Sections for non root user execution include a command to switch from root to that user.
+The notification about different users in front of the code blocks is made for descriptive purposes.
+If you do not deviate from the code below, you do not need to switch users yourself.
+
 
 Jetty
 =====
