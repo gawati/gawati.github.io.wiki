@@ -1,19 +1,30 @@
 Gawati Server Setup
 ###################
 
+Download Link
+*************
+
+https://github.com/gawati/setup-scripts/raw/master/gawati/gawati_server_setup.sh
+
+The installer is to be run from root account. It will switch accounts as needed.
+
+On first execution, the installer creates an installation configuration file called "gawati_server_setup.cfg" with our default values.
+With the second execution of the installer, installation commences according to the configuration in "gawati_server_setup.cfg".
+
+
 Intro
 *****
 
 The Gawati reference server is based on `CentOS`_ 7, Minimal Install.
 For hosting the application, we use `eXistdb`_ as XML/document database and `jetty`_ as Java web application server.
 
+We use two (2) instances of `eXistdb`_
+
+ 1) Backend - the main data repository / active data
+ 2) Staging - data in transit / for syncronisation
+
 All services except for a (1) frontend Apache instance will be listening 127.0.0.1 only.
 These installation instructions will be converged into an installer tool at a later stage.
-
-All commands are to be run from root account.
-Sections for non root user execution include a command to switch from root to that user.
-The notification about different users in front of the code blocks is made for descriptive purposes.
-If you do not deviate from the code below, you do not need to switch users yourself.
 
 
 Jetty
@@ -30,150 +41,74 @@ A random generated password will be configured for user "admin" which is display
 The installation will pause so you can take a note.
 
 
+Downloads
+=========
+
+Installation Resources will be downloaded into "/opt/Download"
+
+
 Installation parameters
 ***********************
 
-as root::
+the default content for "gawati_server_setup.cfg"::
 
  export JETTY_USER="dev01"
  export JETTY_PORT="9084"
- export EXIST_USER="xstbe"
- export EXIST_PORT="10084"
- export EXIST_SPORT="10444"
+ export EXIST_BACKEND_USER="xstbe"
+ export EXIST_BACKEND_PORT="10084"
+ export EXIST_BACKEND_SPORT="10444"
+ export EXIST_STAGING_USER="xstst"
+ export EXIST_STAGING_PORT="10083"
+ export EXIST_STAGING_SPORT="10443"
+
+The variable names reflect the installation components as described in the `Intro`_.
 
 
 System preparation
 ******************
 
-as root::
+The setup will install the following `CentOS`_ packages, if not already installed:
 
- yum -y install java-1.8.0-openjdk httpd wget xmlstarlet
- echo 'JAVA_HOME="`readlink -f /usr/bin/java | sed "s:/bin/java::"`"' >~/.javarc
- echo 'export JAVA_HOME' >>~/.javarc
- grep '\.javarc' ~/.bash_profile >/dev/null || { echo >>~/.bash_profile ; echo '[ -f ~/.javarc ] && . ~/.javarc' >>~/.bash_profile ; }
- . ~/.javarc
- grep "^${JETTY_USER}:.*" /etc/passwd >/dev/null || useradd "${JETTY_USER}"
- grep "^${EXIST_BACKEND_USER}:.*" /etc/passwd >/dev/null || useradd "${EXIST_BACKEND_USER}"
- export JETTY_USERHOME="/home/${JETTY_USER}"
-
+ - java-1.8.0-openjdk
+ - httpd
+ - wget
+ - xmlstarlet
+ - git
 
 Install Jetty
 *************
 
-as JETTY_USER::
+`jetty`_ binaries will be installed into /opt for shared use.
 
- su - "${JETTY_USER}" <<'EndOfScript'
-   echo 'JAVA_HOME="`readlink -f /usr/bin/java | sed "s:/bin/java::"`"' >~/.javarc
-   echo 'export JAVA_HOME' >>~/.javarc
-   grep '\.javarc' ~/.bash_profile >/dev/null || { echo >>~/.bash_profile ; echo '[ -f ~/.javarc ] && . ~/.javarc' >>~/.bash_profile ; }
-   . ~/.javarc
-   [ -d ~/run ] || mkdir -p ~/run
-   [ -d ~/logs ] || mkdir -p ~/logs
-   [ -d ~/apps ] || mkdir -p ~/apps
-   [ -d ~/Download ] || mkdir ~/Download
-   cd ~/Download
-   wget -c "http://central.maven.org/maven2/org/eclipse/jetty/jetty-distribution/9.4.6.v20170531/jetty-distribution-9.4.6.v20170531.tar.gz"
-   cd ~/apps
-   tar -xzf ~/Download/jetty-distribution-9.4.6.v20170531.tar.gz
-   ln -s jetty-distribution-9.4.6.v20170531 jettyserver
-   echo "JETTY_HOME='${HOME}/apps/jettyserver'" >~/.jettyrc
-   echo "export JETTY_HOME" >>~/.jettyrc
-   grep '\.jettyrc' ~/.bash_profile >/dev/null || { echo >>~/.bash_profile ; echo '[ -f ~/.jettyrc ] && . ~/.jettyrc' >>~/.bash_profile ; }
-   . ~/.jettyrc
-   cd "${JETTY_HOME}"
-   mv start.ini start.ini.orig
-   java -jar start.jar --create-startd
-   java -jar start.jar --add-to-start=server,http,console-capture,deploy,ext,jsp,resources,jstl,websocket,webapp,home-base-warning
-   exit;
- EndOfScript
+The Gawati jetty-base environment will be installed into a separate user account.
+A JETTY_BASE folder will be created in that users ~/apps/ folder.
+A link to its jetty installation in /opt will be created inside JETTY_BASE called "jettyserver".
+JETTY_HOME will be configured as JETTY_BASE/jettyserver
 
-as root::
-
- export JETTY_HOME="${JETTY_USERHOME}/apps/jettyserver"
- sed -i 's%^.*jetty.http.host=.*$%jetty.http.host=127.0.0.1%' "${JETTY_HOME}/start.d/http.ini"
- sed -i "s%^.*jetty.http.port=.*$%jetty.http.port=${JETTY_PORT}%" "${JETTY_HOME}/start.d/http.ini"
- echo "JETTY_USER='${JETTY_USER}'" >/etc/default/jetty
- echo "JETTY_HOME='${JETTY_HOME}'" >>/etc/default/jetty
- echo "JETTY_RUN='${JETTY_USERHOME}/run'" >>/etc/default/jetty
- chcon -u system_u /etc/default/jetty
- cat "${JETTY_HOME}/bin/jetty.sh" >/etc/init.d/jetty
- chcon -u system_u -t initrc_exec_t /etc/init.d/jetty
- chkconfig --add jetty
- chkconfig jetty on
+Jetty will be installed as a system service starting with the boot process.
 
 
 Install eXistdb
 ***************
 
+Two (2) instances of `eXistdb`_ will be created. Each instance under a dedicated user account.
+eXistdb will be installed in folder ~/apps/existdb with data in ~/apps/existdata.
 
-as EXIST_USER::
-
- function install_exist {
-   export EXIST_USER="${1}"
-   su - "${EXIST_USER}" <<'EndOfScript'
-     echo 'JAVA_HOME="`readlink -f /usr/bin/java | sed "s:/bin/java::"`"' >~/.javarc
-     echo 'export JAVA_HOME' >>~/.javarc
-     grep '\.javarc' ~/.bash_profile >/dev/null || { echo >>~/.bash_profile ; echo '[ -f ~/.javarc ] && . ~/.javarc' >>~/.bash_profile ; }
-     . ~/.javarc
-     [ -d ~/Download ] || mkdir ~/Download
-     cd ~/Download
-     wget -c "https://bintray.com/existdb/releases/download_file?file_path=eXist-db-setup-3.3.0.jar" -O "eXist-db-setup-3.3.0.jar"
-     echo "EXIST_HOME='${HOME}/apps/existdb'" >~/.existrc
-     echo 'export EXIST_HOME' >>~/.existrc
-     grep '\.existrc' ~/.bash_profile >/dev/null || { echo >>~/.bash_profile ; echo '[ -f ~/.existrc ] && . ~/.existrc' >>~/.bash_profile ; }
-     . ~/.existrc
-     echo "JETTY_HOME='${EXIST_HOME}'" >~/.jettyrc
-     echo "export JETTY_HOME" >>~/.jettyrc
-     grep '\.jettyrc' ~/.bash_profile >/dev/null || { echo >>~/.bash_profile ; echo '[ -f ~/.jettyrc ] && . ~/.jettyrc' >>~/.bash_profile ; }
-     . ~/.jettyrc
-     mkdir -p "${EXIST_HOME}/bin"
-     cd "${EXIST_HOME}"
-     touch bin/setup.sh
-     chmod 600 bin/setup.sh
-     echo "INSTALL_PATH=${HOME}/apps/existdb" > existdb.options
-     echo "dataDir=${HOME}/apps/existdata" >> existdb.options
-     echo "MAX_MEMORY=2048" >> existdb.options
-     echo "cacheSize=256" >> existdb.options
-     export adminPasswd="`< /dev/urandom tr -dc _A-Z-a-z-0-9 | head -c10`"
-     java -jar ~/Download/eXist-db-setup-3.3.0.jar -options existdb.options
-     sed -i "s%^.*wrapper.app.account=.*$%wrapper.app.account=${USER}%" "${EXIST_HOME}/tools/yajsw/conf/wrapper.conf"
-     bin/client.sh --no-gui --local --user admin --xpath "xmldb:change-user('admin','${adminPasswd}','dba','/db')"
-     echo "Your eXistDB admin password is: >${adminPasswd}<"
-     read -n 1 -s -r -p 'Take note of this password for user "admin". Press any key to continue.'
-     exit;
-   EndOfScript
-   export EXIST_USERHOME="/home/${EXIST_USER}"
-   }
-
- EXIST_USER
-
-as root::
-
- export EXIST_HOME="${EXIST_USERHOME}/apps/existdb"
- export RUN_AS_USER="${EXIST_USER}"
- cd "${EXIST_HOME}"
- yes | tools/yajsw/bin/installDaemon.sh
- [ -f /etc/systemd/system/eXist-db.service ] && {
-   chcon -u system_u /etc/systemd/system/eXist-db.service
-   systemctl enable eXist-db
-   }
- [ -f /etc/init.d/eXist-db ] && {
-   chcon -u system_u /etc/init.d/eXist-db
-   chkconfig --add eXist-db
-   chkconfig eXist-db on
-   }
+The backend instance of eXistdb will be installed as a system service starting with the boot process.
 
 
-ToDo
-****
+Implementation considerations
+*****************************
 
 Applying eXistdb ports
 ======================
 
-A documentation mismatch and xml definition mess has us making some guesses.
+We deviate with our confguration method from recommendations by eXistdb for the reasoning as below.
 
-Delivered in the package
-------------------------
+mismatch between online documentation and installation content
+--------------------------------------------------------------
+
+Delivered in the package we have...
 
 jetty.xml::
 
@@ -206,10 +141,7 @@ jetty-ssl.xml::
               <Default>
                 <SystemProperty name="jetty.ssl.port" deprecated="ssl.port" default="8443"/>
 
-Documentation
--------------
-
-at http://exist-db.org/exist/apps/doc/troubleshooting.xml wants you to...
+Compared to documentation at http://exist-db.org/exist/apps/doc/troubleshooting.xml which wants you to...
 
 change this for nonSSL (which doesnt exist)::
 
@@ -220,14 +152,14 @@ change both of these for SSL (which dont exist)::
  <Set name="confidentialPort">8443</Set>
  <Set name="Port">8443</Set>
 
-Options in development
-----------------------
+Options considered
+------------------
 
-changing jetty.xml doesnt produce the expected result::
+changing jetty.xml, but doesnt produce the expected result::
 
  sed -i "s%^\(.*\)name=\"jetty.port\" default=\"[[:digit:]]*\"/>\(.*\)$%\1name=\"jetty.port\" default=\"${EXIST_PORT}\"/>\2%" "${EXIST_HOME}/tools/jetty/etc/jetty.xml"
 
-changing the default for an undefined property instead of defining the property feels not the right thing to do, but does work::
+changing the default for an undefined property instead of defining the property is not the right thing to do, but does work::
 
  xmlstarlet ed -u '/Configure[@id="Server"]/New[@id="httpConfig"]/Set[@name="securePort"]/Property[@name="jetty.httpConfig.securePort"]/Default/SystemProperty[@name="jetty.secure.port"]/@default' -v "8444" jetty.xml
 
@@ -242,33 +174,6 @@ Best candidate, defining probed system properties in jetty.xml::
       <Arg>jetty.ssl.port</Arg>
       <Arg>10443</Arg>
   </Call>
-
-which leads to::
-
-  function set_jettyxml_property {
-    PROPERTY="${1}"
-    VALUE="${2}"
-
-    xmlstarlet sel -t -v '/Configure[@id="Server"]/Call[@class="java.lang.System"][@name="setProperty"]/Arg[1]' jetty.xml | grep "^${PROPERTY}$" >/dev/null 2>&1 && {
-      echo "Changing jetty sytem property >${PROPERTY}< to >${VALUE}<"
-      xmlstarlet ed -P -L -u "/Configure[@id=\"Server\"]/Call[@class=\"java.lang.System\"][@name=\"setProperty\"][Arg=\"${PROPERTY}\"]/Arg[2]" -v "${VALUE}" jetty.xml >/dev/null
-      } || {
-      echo "Adding sytem property >${PROPERTY}< as >${VALUE}<"
-      xmlstarlet ed -L -s '/Configure[@id="Server"]' -t elem -n NewCall -v "" \
-        -a //NewCall -t attr -n "class" -v "java.lang.System" \
-        -a //NewCall -t attr -n "name" -v "setProperty" \
-        -s //NewCall -t elem -n "Arg" -v "${PROPERTY}" \
-        -s //NewCall -t elem -n "Arg" -v "${VALUE}" \
-        -r //NewCall -v Call \
-        jetty.xml >/dev/null
-      }
-    }
-
-  set_jetty_property jetty.port 10084
-  set_jetty_property jetty.ssl.port 10444
-
-
-http://xmlstar.sourceforge.net/doc/xmlstarlet.txt
 
 
 References
