@@ -1,29 +1,48 @@
 Gawati Server Setup
 ###################
 
-Download Link
-*************
+Installer
+*********
 
-https://github.com/gawati/setup-scripts/raw/master/gawati/gawati_server_setup.sh
+Quickstart
+==========
 
-The installer is to be run from root account. It will switch accounts as needed.
+`installation script`_ download link:
+ https://github.com/gawati/setup-scripts/raw/master/gawati/gawati_server_setup.sh
 
-On first execution, the installer creates an installation configuration file called "gawati_server_setup.cfg" with our default values.
-With the second execution of the installer, installation commences according to the configuration in "gawati_server_setup.cfg".
+The installer must be run from root account. It will switch accounts as needed.
+
+Running the installer twice will complete our default installation.
+
+Installation targets
+====================
+
+When you run the installer for the first time, it will download an additional file "dev.ini" into your home folder.
+The ini file defines the details of the installation. We call this an installation target.
+
+With the second execution of the installer, installation commences according to the configuration in the ini file.
+
+To choose a different profile to install, provide it as a commandline parameter, for example::
+
+ ./gawati_server_setup.sh prod
+
+At this time, the default target "dev" is the only installation target provided by us.
+
+You can change ours, or create your own ini files if you need to deviate from our defaults.
 
 
-Intro
-*****
+Components overview
+*******************
 
 The Gawati reference server is based on `CentOS`_ 7, Minimal Install.
 For hosting the application, we use `eXistdb`_ as XML/document database and `jetty`_ as Java web application server.
 
 We use two (2) instances of `eXistdb`_
 
- 1) Backend - the main data repository / active data
- 2) Staging - data in transit / for syncronisation
+ #. Backend - the main data repository / active data
+ #. Staging - data in transit / for syncronisation
 
-All services except for a (1) frontend Apache instance will be listening 127.0.0.1 only.
+All services except for a (1) frontend Apache instance will be listening on 127.0.0.1 only.
 These installation instructions will be converged into an installer tool at a later stage.
 
 
@@ -38,7 +57,6 @@ eXistdb
 =======
 
 A random generated password will be configured for user "admin" which is displayed during installation.
-The installation will pause so you can take a note.
 
 
 Downloads
@@ -47,21 +65,124 @@ Downloads
 Installation Resources will be downloaded into "/opt/Download"
 
 
-Installation parameters
-***********************
+Installation definiton
+**********************
 
-the default content for "gawati_server_setup.cfg"::
+the default content for "dev.ini"::
 
- export JETTY_USER="dev01"
- export JETTY_PORT="9084"
- export EXIST_BACKEND_USER="xstbe"
- export EXIST_BACKEND_PORT="10084"
- export EXIST_BACKEND_SPORT="10444"
- export EXIST_STAGING_USER="xstst"
- export EXIST_STAGING_PORT="10083"
- export EXIST_STAGING_SPORT="10443"
+  [options]
+  installPackages=java-1.8.0-openjdk httpd wget crudini xmlstarlet git
+  downloadFolder=/opt/Download
+  deploymentFolder=/opt
+  debug=0
 
-The variable names reflect the installation components as described in the `Intro`_.
+  [existdb]
+  type=resource
+  download=eXist-db-setup-3.3.0.jar https://bintray.com/existdb/releases/download_file?file_path=eXist-db-setup-3.3.0.jar
+
+  [jetty]
+  type=resource
+  download=jetty-distribution-9.4.6.v20170531.tar.gz http://central.maven.org/maven2/org/eclipse/jetty/jetty-distribution/9.4.6.v20170531/jetty-distribution-9.4.6.v20170531.tar.gz
+  unpackfolder=jetty-distribution-9.4.6.v20170531
+
+  [jetty-dev01]
+  type=install
+  resources=jetty
+  user=dev01
+  instanceFolder=~/apps/jetty-apps
+  port=9084
+  sslport=9444
+  modules=server,http,console-capture,deploy,ext,jsp,resources,jstl,websocket,webapp
+  options=daemon
+
+  [eXist-be]
+  type=install
+  resources=existdb
+  user=xstbe
+  instanceFolder=~/apps/existdb
+  dataFolder=~/apps/existdata
+  port=10084
+  sslport=10444
+  options=daemon
+
+
+  [eXist-st]
+  type=install
+  resources=existdb
+  user=xstst
+  instanceFolder=~/apps/existdb
+  dataFolder=~/apps/existdata
+  port=10083
+  sslport=10443
+  options=daemon
+
+The format is standard ini format.
+
+options
+=======
+
+The "options" section defines parameters that are valid for all installation components.
+
+installPackages
+ defines Packages to be installed from the Linux Distributions own repositories
+
+downloadFolder
+ common folder for downloads
+
+deploymentFolder
+ where applicable, common folder for deploying shared components
+
+debug
+ defines debuglevel, higher number means more noise during installation
+
+resources
+=========
+
+Resources define files used for installation. They are identified by the line::
+
+  type=resource
+
+The section header defines the name of the resource.
+Resource names currently must match the name of the installer function that uses them.
+
+download
+ defines, sparated by whitespace
+
+ #. the filename as written to in local filesystem
+ #. the URL from which the resource is to be retrieved
+
+unpackfolder (optional)
+ for installations deploying shared components into deploymentFolder,
+ the name of the shared folder that will be created in deploymentFolder
+
+installs
+========
+
+Installs define what to install and parameters used for installation.
+They are identified by the line::
+
+  type=install
+
+The section header defines a name for the installation instance.
+The name is freely chooseable, but must be unique.
+The name will be used as the service / daemon name if installed as such.
+
+resources
+ a list of whitespace separated resources required for this installation.
+
+user
+ OS user name. installation will commence into this users environment.
+
+instanceFolder
+ filesystem folder into which the installation will be deployed
+
+options
+ options for the execution of the installation
+
+ daemon
+   make the installation a boot time system service / daemon
+
+additional valid items can be defined by the software specific installer function
 
 
 System preparation
@@ -83,7 +204,7 @@ Install Jetty
 The Gawati jetty-base environment will be installed into a separate user account.
 A JETTY_BASE folder will be created in that users ~/apps/ folder.
 A link to its jetty installation in /opt will be created inside JETTY_BASE called "jettyserver".
-JETTY_HOME will be configured as JETTY_BASE/jettyserver
+JETTY_HOME will be configured as JETTY_BASE/jettyserver.
 
 Jetty will be installed as a system service starting with the boot process.
 
@@ -188,4 +309,5 @@ References
 
 .. _CentOS: https://www.centos.org
 .. _eXistdb: http://www.exist-db.org
+.. _installation script: https://github.com/gawati/setup-scripts/raw/master/gawati/gawati_server_setup.sh
 .. _jetty: http://www.eclipse.org/jetty/
