@@ -13,6 +13,8 @@ Quickstart
 The installer must be run from root account. It will switch accounts as needed.
 
 Running the installer twice will complete our default installation.
+If that's all you need, you may finish reading here.
+
 
 Installation targets
 ====================
