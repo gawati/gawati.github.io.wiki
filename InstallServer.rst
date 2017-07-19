@@ -65,6 +65,39 @@ Downloads
 Installation Resources will be downloaded into "/opt/Download"
 
 
+System preparation
+******************
+
+The setup will install the following `CentOS`_ packages, if not already installed:
+
+ - java-1.8.0-openjdk
+ - httpd
+ - wget
+ - xmlstarlet
+ - git
+
+Install Jetty
+*************
+
+`jetty`_ binaries will be installed into /opt for shared use.
+
+The Gawati jetty-base environment will be installed into a separate user account.
+A JETTY_BASE folder will be created in that users ~/apps/ folder.
+A link to its jetty installation in /opt will be created inside JETTY_BASE called "jettyserver".
+JETTY_HOME will be configured as JETTY_BASE/jettyserver.
+
+Jetty will be installed as a system service starting with the boot process.
+
+
+Install eXistdb
+***************
+
+Two (2) instances of `eXistdb`_ will be created. Each instance under a dedicated user account.
+eXistdb will be installed in folder ~/apps/existdb with data in ~/apps/existdata.
+
+The backend instance of eXistdb will be installed as a system service starting with the boot process.
+
+
 Installation definiton
 **********************
 
@@ -183,39 +216,6 @@ options
    make the installation a boot time system service / daemon
 
 additional valid items can be defined by the software specific installer function
-
-
-System preparation
-******************
-
-The setup will install the following `CentOS`_ packages, if not already installed:
-
- - java-1.8.0-openjdk
- - httpd
- - wget
- - xmlstarlet
- - git
-
-Install Jetty
-*************
-
-`jetty`_ binaries will be installed into /opt for shared use.
-
-The Gawati jetty-base environment will be installed into a separate user account.
-A JETTY_BASE folder will be created in that users ~/apps/ folder.
-A link to its jetty installation in /opt will be created inside JETTY_BASE called "jettyserver".
-JETTY_HOME will be configured as JETTY_BASE/jettyserver.
-
-Jetty will be installed as a system service starting with the boot process.
-
-
-Install eXistdb
-***************
-
-Two (2) instances of `eXistdb`_ will be created. Each instance under a dedicated user account.
-eXistdb will be installed in folder ~/apps/existdb with data in ~/apps/existdata.
-
-The backend instance of eXistdb will be installed as a system service starting with the boot process.
 
 
 Implementation considerations
