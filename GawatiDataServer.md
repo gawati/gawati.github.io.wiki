@@ -6,4 +6,8 @@ The document repository can reside on the same app-server installation as the Po
 
 The only interface provided to read and write data to the document repository is as REST services. 
 
+The diagram below expresses this -- 
 
+![Gawati Data Server](images/gawati-data-service.png)
+
+This allows having multiple consumers and producers of documents independent of the Portal.
