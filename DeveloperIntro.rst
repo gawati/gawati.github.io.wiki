@@ -9,6 +9,8 @@ Resources
 - `Google Group - General`_
 - `Google Group - Development`_
 
+- `Coding Guidelines - CodingGuidelines`_
+
 
 Contributor Agreement
 *********************

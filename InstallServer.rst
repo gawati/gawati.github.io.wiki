@@ -226,7 +226,7 @@ Implementation considerations
 Applying eXistdb ports
 ======================
 
-We deviate with our confguration method from recommendations by eXistdb for the reasoning as below.
+We deviate with our confguration method from recommendations by eXistdb for the reasons below.
 
 mismatch between online documentation and installation content
 --------------------------------------------------------------
