@@ -4,11 +4,15 @@ Gawati Server Setup
 Installer
 *********
 
+The installer is written for Centos 7.
+
+
 Quickstart
 ==========
 
-`installation script`_ download link:
- https://github.com/gawati/setup-scripts/raw/master/gawati/gawati_server_setup.sh
+To download the `installation script`_ execute::
+
+ curl "https://raw.githubusercontent.com/gawati/setup-scripts/master/gawati/gawati_server_setup.sh" >gawati_server_setup.sh
 
 The installer must be run from root account. It will switch accounts as needed.
 
@@ -311,5 +315,5 @@ References
 
 .. _CentOS: https://www.centos.org
 .. _eXistdb: http://www.exist-db.org
-.. _installation script: https://github.com/gawati/setup-scripts/raw/master/gawati/gawati_server_setup.sh
+.. _installation script: https://raw.githubusercontent.com/gawati/setup-scripts/master/gawati/gawati_server_setup.sh
 .. _jetty: http://www.eclipse.org/jetty/
