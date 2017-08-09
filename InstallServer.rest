@@ -10,7 +10,7 @@ The installer is written for Centos 7.
 Quickstart
 ==========
 
-To download the `installation script`_ execute::
+To download the `installation script`_ execute:
 
  curl "https://raw.githubusercontent.com/gawati/setup-scripts/master/gawati/gawati_server_setup.sh" >gawati_server_setup.sh
 
