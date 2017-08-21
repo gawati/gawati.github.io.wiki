@@ -1,0 +1,18 @@
+`Gawati`_
+#########
+
+Welcome to `Gawati`_, the open source document library.
+
+We make our documentation accessible using `Read the Docs`_ on http://docs.gawati.org
+
+For news and announcements, see our `Blog`_
+
+Thanks go to our sponsor:
+
+  - `African Innovation Foundation`_
+   
+
+.. _Gawati: https://github.com/gawati/gawati.github.io/wiki
+.. _Read the Docs: https://readthedocs.org
+.. _Blog: https://www.gawati.org
+.. _African Innovation Foundation: http://africaninnovation.org/
