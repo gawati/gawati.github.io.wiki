@@ -3,7 +3,7 @@
 
 Welcome to `Gawati`_, the open source document library.
 
-We make our documentation accessible using `Read the Docs`_ on http://docs.gawati.org
+We make our documentation available using `Read the Docs`_ on http://docs.gawati.org
 
 For news and announcements, see our `Blog`_
 
